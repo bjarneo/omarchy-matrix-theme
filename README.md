@@ -1,8 +1,8 @@
 # Matrix
 
-A theme for [Omarchy](https://omarchy.org) built from the digital rain. Your desktop wakes up with "Wake up, Neo...", the code pours in, and the Omarchy logo locks into place. The background keeps raining, and the logo glitches through the code now and then.
+A dark theme for [Omarchy](https://omarchy.org) with four still wallpapers and one continuous video background. Each still has its own five-second intro.
 
-![Terminals on the Matrix theme](screenshots/terminals.webp)
+![Foot shows the Matrix palette and available backgrounds over Last Call](screenshots/desktop.webp)
 
 ## Install
 
@@ -10,7 +10,7 @@ A theme for [Omarchy](https://omarchy.org) built from the digital rain. Your des
 omarchy theme install https://github.com/bjarneo/omarchy-matrix-theme
 ```
 
-Omarchy applies the theme and plays the first intro. To switch back, open the theme menu or run `omarchy theme set <name>`.
+Omarchy starts with **Wake Up** on the first install. To switch back, open the theme menu or run `omarchy theme set <name>`.
 
 A theme installed from a remote cannot ship `hyprland.lua`. Omarchy then generates the window borders from `colors.toml`. To get the Malachite border gradient, link the repository into your themes instead:
 
@@ -20,47 +20,53 @@ ln -s ~/Code/omarchy-matrix-theme ~/.config/omarchy/themes/matrix
 omarchy theme set matrix
 ```
 
-## What you get
-
-- 5 wallpapers and 2 endless video backgrounds, all rendered from one simulation of the digital rain.
-- 3 animated intros. Each intro ends on the frame of its wallpaper, so the wallpaper takes over without a jump.
-- A palette made only of the 4 Matrix colors and their variants, for terminals, Neovim, VS Code, btop, and the Omarchy shell.
-- A Malachite border gradient on the active window, Yaru-olive icons, and a Malachite boot logo.
-
-## Backgrounds
+## Wallpapers
 
 To pick a background, press `Super + Ctrl + Space`. To go to the next one, run `omarchy theme bg next`.
 
-| | |
+| Wake Up | White Rabbit |
 | --- | --- |
-| ![Wake up](backgrounds/1-wake-up.webp) | ![Glitch](screenshots/glitch.webp) |
-| `1-wake-up.webp` and `2-hello.webp`: the Omarchy logo, formed out of the code. | `3-glitch.mp4`: a 24-second seamless loop. The logo glitches through the code 3 times in each loop. |
-| ![Deep code](backgrounds/5-deep-code.webp) | ![White rabbit](backgrounds/6-white-rabbit.webp) |
-| `5-deep-code.webp`: four planes of code at different depths, with a shallow focus. | `6-white-rabbit.webp`: a white rabbit formed out of the code. Look for it. |
-| ![Follow the white rabbit](backgrounds/7-follow-the-white-rabbit.webp) | |
-| `7-follow-the-white-rabbit.webp`: the terminal line from the film on a black screen. | `4-digital-rain.mp4`: the same loop as `3-glitch.mp4`, without the logo. |
+| [![A figure at a doorway between two walls of code](screenshots/wake-up.webp)](backgrounds/1-wake-up.webp) | [![A white rabbit leaves a trail of green code](screenshots/white-rabbit.webp)](backgrounds/2-white-rabbit.webp) |
+| **Last Call** | **Code Horizon** |
+| [![A payphone in a rain-soaked alley](screenshots/last-call.webp)](backgrounds/3-last-call.webp) | [![Digital rain above a green horizon](screenshots/code-horizon.webp)](backgrounds/4-code-horizon.webp) |
+
+The first three wallpapers measure 3840 × 2400 pixels. The [full Code Horizon panorama](backgrounds/4-code-horizon.webp) measures 12960 × 2160 pixels.
 
 ### Intros
 
-An intro plays when you apply the theme and when you log in. Omarchy plays an intro only before a still background, so the two video backgrounds start without one.
+Omarchy plays the matching intro when you select a still wallpaper, apply the theme, or log in.
 
-![Wake up, Neo](screenshots/intro-wake-up.webp)
+![Three frames from each intro, in order from Wake Up to Code Horizon](screenshots/intros.webp)
 
-| Background | Intro |
+| Video | Scene |
 | --- | --- |
-| `1-wake-up.webp` | Types "Wake up, Neo...", "The Matrix has you...", "Follow the white rabbit." and "Knock, knock, Neo.". Then the code pours in, erases the text, and locks into the logo. |
-| `2-hello.webp` | Types "Hello, Neo...". The text glitches apart, the code pours in, and the logo glitches in and locks into place. |
-| `5-deep-code.webp` | The four planes pour in from back to front. |
+| [Wake Up](backgrounds/intros/1-wake-up.mp4) | The cursor after `Wake up, Neo...` grows into a doorway as the digital rain parts. |
+| [White Rabbit](backgrounds/intros/2-white-rabbit.mp4) | A rabbit takes shape from a stream of pixels. The Omarchy wordmark appears briefly in its trail. |
+| [Last Call](backgrounds/intros/3-last-call.mp4) | The code turns into rain. A fluorescent tube flickers above the payphone as the alley comes into focus. |
+| [Code Horizon](backgrounds/intros/4-code-horizon.mp4) | A line of light spreads across the floor. The rain forms the Omarchy wordmark above its reflection. |
 
-![Hello, Neo](screenshots/intro-hello.webp)
+<details>
+<summary>Watch the Wake Up intro</summary>
 
-To turn the intros off, run:
+[![Wake Up intro](screenshots/intro-wake-up.webp)](backgrounds/intros/1-wake-up.mp4)
+
+</details>
+
+To turn off the intros, run:
 
 ```bash
 omarchy theme bg intro disable
 ```
 
+### Digital Rain
+
+[![Six layers of digital rain above a reflective floor](screenshots/digital-rain.webp)](backgrounds/5-digital-rain.mp4)
+
+Select **Digital Rain** for continuous motion. Six layers of code fall at different speeds in a seamless 18-second loop. The video starts without an intro.
+
 ## Palette
+
+![Fastfetch and Neovim show the Matrix palette over Code Horizon](screenshots/terminals.webp)
 
 Every color in `colors.toml` is one of 4 core colors or a variant of one. The core colors are the palette that fan sites give for the digital rain. They are not official values from the film.
 
@@ -88,8 +94,6 @@ A variant keeps the OKLCH hue of its core color and changes only the lightness a
 
 Errors are the brightest color on the screen, so they stand out by lightness instead of by hue. Comments reach 3.9:1 contrast on the background. All other code colors reach 8.6:1 or more.
 
-The backgrounds use the same colors. The only exception is the glitch. It splits into a white-hot ghost and a raspberry ghost, which is Vampire Black lifted until its crimson hue shows.
-
 ## Files
 
 | File | What it does |
@@ -99,7 +103,8 @@ The backgrounds use the same colors. The only exception is the glitch. It splits
 | `btop.theme` | Graphs that fall from Dark Green to a white-hot Malachite. Heat burns white-hot. |
 | `icons.theme` | The Yaru-olive icons. |
 | `unlock.png` | The Omarchy logo in Malachite for the boot screen. |
-| `backgrounds/` | The wallpapers, the video loops, and the intros. |
+| `backgrounds/` | The four WebP wallpapers and the Digital Rain video. |
+| `backgrounds/intros/` | One MP4 intro for each WebP wallpaper. |
 
 To use the theme for the boot screen, run this command. It asks for your password:
 
@@ -109,6 +114,5 @@ omarchy plymouth set by theme matrix
 
 ## Credits
 
-- The glyphs are the mirrored half-width katakana of Noto Sans CJK JP, under the SIL Open Font License.
-- The rabbit outline comes from Noto Color Emoji, under the SIL Open Font License.
+- The intros, Code Horizon, and Digital Rain use mirrored half-width katakana from Noto Sans CJK JP under the SIL Open Font License.
 - The logo comes from Omarchy.
